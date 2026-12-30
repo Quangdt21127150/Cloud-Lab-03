@@ -1,0 +1,18 @@
+# Dữ liệu Wikipedia (train.parquet ~146 MB vượt giới hạn 100 MB/file của GitHub).
+datasets/
+
+# File/thư mục tạm do Spark tự sinh khi chạy
+cluster/logs/
+cluster/work/
+cluster/tmp/
+metastore_db/
+derby.log
+spark-warehouse/
+**/*.crc
+
+# Python
+__pycache__/
+*.pyc
+
+# Kết quả chạy EMR tải về máy
+outputs/emr/

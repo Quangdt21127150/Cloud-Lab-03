@@ -1,0 +1,146 @@
+﻿spark-submit : WARNING: Using incubator modules: jdk.incubator.vector
+At line:1 char:638
++ ... n D:\lab03; spark-submit --master "local[*]" ch02\chapter2_gentle_int ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Using ...ncubator.vector:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+----------------------------------------------------------------------
+>>> The SparkSession
+----------------------------------------------------------------------
+<pyspark.sql.session.SparkSession object at 0x0000028869EC4850>
+
+----------------------------------------------------------------------
+>>> DataFrames: myRange = spark.range(1000).toDF("number")
+----------------------------------------------------------------------
++------+
+|number|
++------+
+|     0|
+|     1|
+|     2|
+|     3|
+|     4|
++------+
+only showing top 5 rows
+
+----------------------------------------------------------------------
+>>> Partitions
+----------------------------------------------------------------------
+Số partition của myRange: 12
+
+----------------------------------------------------------------------
+>>> Transformations: divisBy2 = myRange.where("number % 2 = 0")  (narrow, lazy)
+----------------------------------------------------------------------
+Chưa có job nào chạy - transformation chỉ được ghi lại trong kế hoạch (lazy evaluation).
+
+----------------------------------------------------------------------
+>>> Actions: divisBy2.count()
+----------------------------------------------------------------------
+500
+
+----------------------------------------------------------------------
+>>> End-to-End: đọc flight-data/csv/2015-summary.csv
+----------------------------------------------------------------------
+root
+ |-- DEST_COUNTRY_NAME: string (nullable = true)
+ |-- ORIGIN_COUNTRY_NAME: string (nullable = true)
+ |-- count: integer (nullable = true)
+
+
+----------------------------------------------------------------------
+>>> flightData2015.take(3)
+----------------------------------------------------------------------
+Row(DEST_COUNTRY_NAME='United States', ORIGIN_COUNTRY_NAME='Romania', count=15)
+Row(DEST_COUNTRY_NAME='United States', ORIGIN_COUNTRY_NAME='Croatia', count=1)
+Row(DEST_COUNTRY_NAME='United States', ORIGIN_COUNTRY_NAME='Ireland', count=344)
+
+----------------------------------------------------------------------
+>>> flightData2015.sort("count").explain()  (wide transformation -> Exchange)
+----------------------------------------------------------------------
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [count#30 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(count#30 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=92]
+      +- FileScan csv [DEST_COUNTRY_NAME#28,ORIGIN_COUNTRY_NAME#29,count#30] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/D:/lab03/ch02/data/flight-data/csv/2015-summary.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<DEST_COUNTRY_NAME:string,ORIGIN_COUNTRY_NAME:string,count:int>
+
+
+
+----------------------------------------------------------------------
+>>> spark.conf.set("spark.sql.shuffle.partitions", "5"); sort("count").take(2)
+----------------------------------------------------------------------
+[Row(DEST_COUNTRY_NAME='United States', ORIGIN_COUNTRY_NAME='Singapore', count=1), Row(DEST_COUNTRY_NAME='Moldova', ORIGIN_COUNTRY_NAME='United States', count=1)]
+
+----------------------------------------------------------------------
+>>> DataFrames and SQL: cùng một physical plan
+----------------------------------------------------------------------
+# sqlWay.explain()
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[DEST_COUNTRY_NAME#28], functions=[count(1)])
+   +- Exchange hashpartitioning(DEST_COUNTRY_NAME#28, 5), ENSURE_REQUIREMENTS, [plan_id=114]
+      +- HashAggregate(keys=[DEST_COUNTRY_NAME#28], functions=[partial_count(1)])
+         +- FileScan csv [DEST_COUNTRY_NAME#28] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/D:/lab03/ch02/data/flight-data/csv/2015-summary.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<DEST_COUNTRY_NAME:string>
+
+
+# dataFrameWay.explain()
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[DEST_COUNTRY_NAME#28], functions=[count(1)])
+   +- Exchange hashpartitioning(DEST_COUNTRY_NAME#28, 5), ENSURE_REQUIREMENTS, [plan_id=127]
+      +- HashAggregate(keys=[DEST_COUNTRY_NAME#28], functions=[partial_count(1)])
+         +- FileScan csv [DEST_COUNTRY_NAME#28] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/D:/lab03/ch02/data/flight-data/csv/2015-summary.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<DEST_COUNTRY_NAME:string>
+
+
+
+----------------------------------------------------------------------
+>>> spark.sql("SELECT max(count) from flight_data_2015").take(1)
+----------------------------------------------------------------------
+[Row(max(count)=370002)]
+
+----------------------------------------------------------------------
+>>> flightData2015.select(max("count")).take(1)
+----------------------------------------------------------------------
+[Row(max(count)=370002)]
+
+----------------------------------------------------------------------
+>>> Top 5 quốc gia đến (SQL)
+----------------------------------------------------------------------
++-----------------+-----------------+
+|DEST_COUNTRY_NAME|destination_total|
++-----------------+-----------------+
+|    United States|           411352|
+|           Canada|             8399|
+|           Mexico|             7140|
+|   United Kingdom|             2025|
+|            Japan|             1548|
++-----------------+-----------------+
+
+
+----------------------------------------------------------------------
+>>> Top 5 quốc gia đến (DataFrame API)
+----------------------------------------------------------------------
++-----------------+-----------------+
+|DEST_COUNTRY_NAME|destination_total|
++-----------------+-----------------+
+|    United States|           411352|
+|           Canada|             8399|
+|           Mexico|             7140|
+|   United Kingdom|             2025|
+|            Japan|             1548|
++-----------------+-----------------+
+
+
+----------------------------------------------------------------------
+>>> Kế hoạch thực thi của truy vấn Top 5 (.explain())
+----------------------------------------------------------------------
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- TakeOrderedAndProject(limit=5, orderBy=[destination_total#103L DESC NULLS LAST], output=[DEST_COUNTRY_NAME#28,destination_total#103L])
+   +- HashAggregate(keys=[DEST_COUNTRY_NAME#28], functions=[sum(count#30)])
+      +- Exchange hashpartitioning(DEST_COUNTRY_NAME#28, 5), ENSURE_REQUIREMENTS, [plan_id=301]
+         +- HashAggregate(keys=[DEST_COUNTRY_NAME#28], functions=[partial_sum(count#30)])
+            +- FileScan csv [DEST_COUNTRY_NAME#28,count#30] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/D:/lab03/ch02/data/flight-data/csv/2015-summary.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<DEST_COUNTRY_NAME:string,count:int>
+
+

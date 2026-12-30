@@ -1,0 +1,35 @@
+﻿spark-submit : WARNING: Using incubator modules: jdk.incubator.vector
+At line:1 char:865
++ ... ole-word'){ spark-submit --master "local[*]" src\hcmus_count.py --inp ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Using ...ncubator.vector:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+========================================================================
+Spark version     : 4.0.5
+Master            : local[*]
+Application ID    : local-1798594856805
+Driver host       : MSI
+Default parallel. : 12
+Input             : tests\sample.parquet
+Phrases           : ['HCMUS']
+ignore_case=True whole_word=False include_title=False
+========================================================================
+Số bài viết       : 5
+Số partition      : 1
+
+[1] Kết quả DataFrame API (thời gian 0.63s)
+    Cụm từ                            Số lần xuất hiện   Số bài viết
+    HCMUS                                            7             4
+
+[3] Top 10 bài viết chứa "HCMUS" nhiều nhất:
+         2  VNU-HCM
+         2  Edge case
+         2  Lowercase
+         1  Students
+
+========================================================================
+KẾT LUẬN: cụm từ "HCMUS" xuất hiện 7 lần trong 4 / 5 bài viết.
+Tổng thời gian: 10.28s
+========================================================================
+SUMMARY_JSON {"spark_version": "4.0.5", "master": "local[*]", "application_id": "local-1798594856805", "input": "tests\\sample.parquet", "documents_scanned": 5, "partitions": 1, "ignore_case": true, "whole_word": false, "include_title": false, "results": [{"phrase": "HCMUS", "regex": "(?i)HCMUS", "occurrences": 7, "documents": 4}], "top_documents_main_phrase": [{"title": "VNU-HCM", "count": 2}, {"title": "Edge case", "count": 2}, {"title": "Lowercase", "count": 2}, {"title": "Students", "count": 1}], "seconds_dataframe": 0.634, "seconds_rdd": null, "seconds_total": 10.284}

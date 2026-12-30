@@ -1,0 +1,92 @@
+﻿spark-submit : WARNING: Using incubator modules: jdk.incubator.vector
+At line:1 char:826
++ ... | Out-Null; spark-submit --master "local[*]" src\hcmus_count.py --inp ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Using ...ncubator.vector:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/30 08:40:25 INFO SparkContext: Running Spark version 4.0.5
+26/12/30 08:40:25 INFO SparkContext: OS info Windows 11, 10.0, amd64
+26/12/30 08:40:25 INFO SparkContext: Java version 21.0.1
+26/12/30 08:40:25 INFO ResourceUtils: ==============================================================
+26/12/30 08:40:25 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/30 08:40:25 INFO ResourceUtils: ==============================================================
+26/12/30 08:40:25 INFO SparkContext: Submitted application: Lab03-HCMUS-Count
+26/12/30 08:40:25 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, 
+amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, 
+amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/30 08:40:25 INFO ResourceProfile: Limiting resource is cpu
+26/12/30 08:40:25 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/30 08:40:25 INFO SecurityManager: Changing view acls to: Admin
+26/12/30 08:40:25 INFO SecurityManager: Changing modify acls to: Admin
+26/12/30 08:40:25 INFO SecurityManager: Changing view acls groups to: Admin
+26/12/30 08:40:25 INFO SecurityManager: Changing modify acls groups to: Admin
+26/12/30 08:40:25 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view 
+permissions: Admin groups with view permissions: EMPTY; users with modify permissions: Admin; groups with modify 
+permissions: EMPTY; RPC SSL disabled
+26/12/30 08:40:25 INFO Utils: Successfully started service 'sparkDriver' on port 50502.
+26/12/30 08:40:26 INFO SparkEnv: Registering MapOutputTracker
+26/12/30 08:40:26 INFO SparkEnv: Registering BlockManagerMaster
+26/12/30 08:40:26 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting 
+topology information
+26/12/30 08:40:26 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/30 08:40:26 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/30 08:40:26 INFO DiskBlockManager: Created local directory at 
+C:\Windows\Temp\blockmgr-9dd3fe95-8350-42a1-9571-aca1e6659662
+26/12/30 08:40:26 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/30 08:40:26 INFO JettyUtils: Start Jetty 127.0.0.1:4040 for SparkUI
+26/12/30 08:40:26 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/30 08:40:26 INFO SecurityManager: Changing view acls to: Admin
+26/12/30 08:40:26 INFO SecurityManager: Changing modify acls to: Admin
+26/12/30 08:40:26 INFO SecurityManager: Changing view acls groups to: Admin
+26/12/30 08:40:26 INFO SecurityManager: Changing modify acls groups to: Admin
+26/12/30 08:40:26 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view 
+permissions: Admin groups with view permissions: EMPTY; users with modify permissions: Admin; groups with modify 
+permissions: EMPTY; RPC SSL disabled
+26/12/30 08:40:26 INFO Executor: Starting executor ID driver on host localhost
+26/12/30 08:40:26 INFO Executor: OS info Windows 11, 10.0, amd64
+26/12/30 08:40:26 INFO Executor: Java version 21.0.1
+26/12/30 08:40:26 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/30 08:40:26 INFO Executor: Created or updated repl class loader 
+org.apache.spark.util.MutableURLClassLoader@2bf6fd38 for default.
+26/12/30 08:40:26 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' 
+on port 50503.
+26/12/30 08:40:26 INFO NettyBlockTransferService: Server created on localhost:50503
+26/12/30 08:40:26 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication 
+policy
+26/12/30 08:40:26 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, localhost, 50503, None)
+26/12/30 08:40:26 INFO BlockManagerMasterEndpoint: Registering block manager localhost:50503 with 434.4 MiB RAM, 
+BlockManagerId(driver, localhost, 50503, None)
+26/12/30 08:40:26 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, localhost, 50503, None)
+26/12/30 08:40:26 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, localhost, 50503, None)
+========================================================================
+Spark version     : 4.0.5
+Master            : local[*]
+Application ID    : local-1798594826566
+Driver host       : MSI
+Default parallel. : 12
+Input             : tests\sample.parquet
+Phrases           : ['HCMUS']
+ignore_case=False whole_word=False include_title=False
+========================================================================
+Số bài viết       : 5
+Số partition      : 1
+
+[1] Kết quả DataFrame API (thời gian 0.69s)
+    Cụm từ                            Số lần xuất hiện   Số bài viết
+    HCMUS                                            5             3
+
+[2] Đối chiếu bằng RDD flatMap/reduceByKey (thời gian 3.34s)
+    HCMUS                                            5   [KHỚP]
+
+[3] Top 10 bài viết chứa "HCMUS" nhiều nhất:
+         2  VNU-HCM
+         2  Edge case
+         1  Students
+
+========================================================================
+KẾT LUẬN: cụm từ "HCMUS" xuất hiện 5 lần trong 3 / 5 bài viết.
+Tổng thời gian: 15.85s
+========================================================================
+SUMMARY_JSON {"spark_version": "4.0.5", "master": "local[*]", "application_id": "local-1798594826566", "input": "tests\\sample.parquet", "documents_scanned": 5, "partitions": 1, "ignore_case": false, "whole_word": false, "include_title": false, "results": [{"phrase": "HCMUS", "regex": "HCMUS", "occurrences": 5, "documents": 3, "occurrences_rdd": 5}], "top_documents_main_phrase": [{"title": "VNU-HCM", "count": 2}, {"title": "Edge case", "count": 2}, {"title": "Students", "count": 1}], "seconds_dataframe": 0.692, "seconds_rdd": 3.34, "seconds_total": 15.854}

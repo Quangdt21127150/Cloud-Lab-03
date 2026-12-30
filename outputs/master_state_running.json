@@ -1,0 +1,102 @@
+﻿{
+    "url":  "spark://127.0.0.1:7077",
+    "workers":  [
+                    {
+                        "id":  "worker-20261230084832-127.0.0.1-64188",
+                        "host":  "127.0.0.1",
+                        "port":  64188,
+                        "webuiaddress":  "http://127.0.0.1:8082",
+                        "cores":  4,
+                        "coresused":  4,
+                        "coresfree":  0,
+                        "memory":  3072,
+                        "memoryused":  2048,
+                        "memoryfree":  1024,
+                        "resources":  {
+
+                                      },
+                        "resourcesused":  {
+
+                                          },
+                        "resourcesfree":  {
+
+                                          },
+                        "state":  "ALIVE",
+                        "lastheartbeat":  1798595357924
+                    },
+                    {
+                        "id":  "worker-20261230084832-127.0.0.1-64189",
+                        "host":  "127.0.0.1",
+                        "port":  64189,
+                        "webuiaddress":  "http://127.0.0.1:8081",
+                        "cores":  4,
+                        "coresused":  4,
+                        "coresfree":  0,
+                        "memory":  3072,
+                        "memoryused":  2048,
+                        "memoryfree":  1024,
+                        "resources":  {
+
+                                      },
+                        "resourcesused":  {
+
+                                          },
+                        "resourcesfree":  {
+
+                                          },
+                        "state":  "ALIVE",
+                        "lastheartbeat":  1798595357924
+                    }
+                ],
+    "aliveworkers":  2,
+    "cores":  8,
+    "coresused":  8,
+    "memory":  6144,
+    "memoryused":  4096,
+    "resources":  [
+                      {
+
+                      },
+                      {
+
+                      }
+                  ],
+    "resourcesused":  [
+                          {
+
+                          },
+                          {
+
+                          }
+                      ],
+    "activeapps":  [
+                       {
+                           "id":  "app-20261230084859-0000",
+                           "starttime":  1798595339713,
+                           "name":  "Lab03-HCMUS-Count",
+                           "cores":  8,
+                           "user":  "Admin",
+                           "memoryperexecutor":  2048,
+                           "memoryperslave":  2048,
+                           "resourcesperexecutor":  [
+
+                                                    ],
+                           "resourcesperslave":  [
+
+                                                 ],
+                           "submitdate":  "Wed Dec 30 08:48:59 ICT 2026",
+                           "state":  "RUNNING",
+                           "duration":  18709
+                       }
+                   ],
+    "completedapps":  [
+
+                      ],
+    "activedrivers":  [
+
+                      ],
+    "completeddrivers":  [
+
+                         ],
+    "status":  "ALIVE"
+}

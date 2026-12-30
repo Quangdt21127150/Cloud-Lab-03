@@ -1,0 +1,33 @@
+﻿spark-submit : WARNING: Using incubator modules: jdk.incubator.vector
+At line:1 char:638
++ ... n D:\lab03; spark-submit --master "local[*]" --driver-memory 4g src\h ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Using ...ncubator.vector:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+========================================================================
+Spark version     : 4.0.5
+Master            : local[*]
+Application ID    : local-1798595010319
+Driver host       : MSI
+Default parallel. : 12
+Input             : datasets
+Phrases           : ['HCMUS', 'hcmus']
+ignore_case=True whole_word=False include_title=True
+========================================================================
+Số bài viết       : 238,150
+Số partition      : 12
+
+[1] Kết quả DataFrame API (thời gian 5.86s)
+    Cụm từ                            Số lần xuất hiện   Số bài viết
+    HCMUS                                            0             0
+    hcmus                                            0             0
+
+[3] Top 10 bài viết chứa "HCMUS" nhiều nhất:
+    (không có bài viết nào chứa "HCMUS")
+
+========================================================================
+KẾT LUẬN: cụm từ "HCMUS" xuất hiện 0 lần trong 0 / 238,150 bài viết.
+Tổng thời gian: 17.60s
+========================================================================
+SUMMARY_JSON {"spark_version": "4.0.5", "master": "local[*]", "application_id": "local-1798595010319", "input": "datasets", "documents_scanned": 238150, "partitions": 12, "ignore_case": true, "whole_word": false, "include_title": true, "results": [{"phrase": "HCMUS", "regex": "(?i)HCMUS", "occurrences": 0, "documents": 0}, {"phrase": "hcmus", "regex": "(?i)hcmus", "occurrences": 0, "documents": 0}], "top_documents_main_phrase": [], "seconds_dataframe": 5.859, "seconds_rdd": null, "seconds_total": 17.6}

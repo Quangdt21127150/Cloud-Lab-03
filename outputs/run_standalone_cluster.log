@@ -1,0 +1,42 @@
+========================================================================
+Spark version     : 4.0.5
+Master            : spark://127.0.0.1:7077
+Application ID    : app-20261230084859-0000
+Driver host       : MSI
+Default parallel. : 16
+Input             : D:\lab03\datasets
+Phrases           : ['HCMUS', 'Ho Chi Minh City University', 'University of Science', 'Ho Chi Minh City', 'Vietnam']
+ignore_case=False whole_word=False include_title=False
+========================================================================
+Số bài viết       : 238,150
+Số partition      : 16
+
+[1] Kết quả DataFrame API (thời gian 5.19s)
+    Cụm từ                            Số lần xuất hiện   Số bài viết
+    HCMUS                                            0             0
+    Ho Chi Minh City University                      4             3
+    University of Science                           51            42
+    Ho Chi Minh City                                77            54
+    Vietnam                                      4,143         1,721
+
+[2] Đối chiếu bằng RDD flatMap/reduceByKey (thời gian 26.22s)
+    HCMUS                                            0   [KHỚP]
+    Ho Chi Minh City University                      4   [KHỚP]
+    University of Science                           51   [KHỚP]
+    Ho Chi Minh City                                77   [KHỚP]
+    Vietnam                                      4,143   [KHỚP]
+
+[3] Top 10 bài viết chứa "HCMUS" nhiều nhất:
+    (không có bài viết nào chứa "HCMUS")
+
+    Top 10 bài viết cho cụm đối chứng "Ho Chi Minh City University":
+         2  Ho Chi Minh City College of Stage Performance and Cinematics
+         1  Vampyrius
+         1  Võ Văn Thưởng
+
+========================================================================
+KẾT LUẬN: cụm từ "HCMUS" xuất hiện 0 lần trong 0 / 238,150 bài viết.
+Tổng thời gian: 49.88s
+========================================================================
+Đã ghi kết quả vào: D:\lab03\outputs\cluster_result/counts_csv và D:\lab03\outputs\cluster_result/summary_json
+SUMMARY_JSON {"spark_version": "4.0.5", "master": "spark://127.0.0.1:7077", "application_id": "app-20261230084859-0000", "input": "D:\\lab03\\datasets", "documents_scanned": 238150, "partitions": 16, "ignore_case": false, "whole_word": false, "include_title": false, "results": [{"phrase": "HCMUS", "regex": "HCMUS", "occurrences": 0, "documents": 0, "occurrences_rdd": 0}, {"phrase": "Ho Chi Minh City University", "regex": "Ho\\ Chi\\ Minh\\ City\\ University", "occurrences": 4, "documents": 3, "occurrences_rdd": 4}, {"phrase": "University of Science", "regex": "University\\ of\\ Science", "occurrences": 51, "documents": 42, "occurrences_rdd": 51}, {"phrase": "Ho Chi Minh City", "regex": "Ho\\ Chi\\ Minh\\ City", "occurrences": 77, "documents": 54, "occurrences_rdd": 77}, {"phrase": "Vietnam", "regex": "Vietnam", "occurrences": 4143, "documents": 1721, "occurrences_rdd": 4143}], "top_documents_main_phrase": [], "seconds_dataframe": 5.193, "seconds_rdd": 26.22, "seconds_total": 49.884}
